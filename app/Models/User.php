@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -43,6 +44,39 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => 'string',
         ];
+    }
+    
+    /**
+     * Check if the user is an admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+    
+    /**
+     * Check if the user is an employee
+     */
+    public function isEmployee(): bool
+    {
+        return $this->role === 'karyawan';
+    }
+    
+    /**
+     * Check if the user is a client
+     */
+    public function isClient(): bool
+    {
+        return $this->role === 'client';
+    }
+    
+    /**
+     * Relationship: User owns many assets
+     */
+    public function assignedAssets()
+    {
+        return $this->hasMany(Asset::class, 'assigned_to_user_id');
     }
 }
